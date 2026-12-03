@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Game tebak logo ringan yang bisa dimainkan offline.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Tebak Logo</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Tebak Logo beranda">
+        <span class="brand-mark">?</span>
+        <span>tebak<span class="brand-accent">logo</span></span>
+      </a>
+      <button id="installBtn" class="install-btn" type="button" hidden>
+        <span aria-hidden="true">↓</span> Install
+      </button>
+    </header>
+
+    <section id="welcomeScreen" class="screen welcome-screen">
+      <div class="welcome-art" aria-hidden="true">
+        <span class="float-logo float-one">N</span>
+        <span class="float-logo float-two">▶</span>
+        <span class="float-logo float-three">G</span>
+        <span class="question-bubble">?</span>
+      </div>
+      <p class="eyebrow">MINI QUIZ · 10 RONDE</p>
+      <h1>Seberapa kenal<br><span>kamu dengan logo?</span></h1>
+      <p class="intro">Tebak nama merek dari logonya. Kumpulkan poin sebanyak mungkin!</p>
+      <div class="game-facts">
+        <div><strong>10</strong><span>Logo</span></div>
+        <div><strong>4</strong><span>Pilihan</span></div>
+        <div><strong>∞</strong><span>Main ulang</span></div>
+      </div>
+      <button id="startBtn" class="primary-btn" type="button">Mulai bermain <span aria-hidden="true">→</span></button>
+      <p class="small-note">Gratis · Ringan · Bisa offline</p>
+    </section>
+
+    <section id="quizScreen" class="screen quiz-screen" hidden>
+      <div class="quiz-meta">
+        <button id="quitBtn" class="back-btn" type="button" aria-label="Kembali ke awal">←</button>
+        <div class="progress-copy"><span id="roundLabel">SOAL 1 / 10</span><span id="scoreLabel">0 POIN</span></div>
+      </div>
+      <div class="progress-track"><div id="progressBar" class="progress-fill"></div></div>
+      <div class="question-heading">
+        <p class="eyebrow">TEBAK LOGONYA</p>
+        <h2>Ini logo merek apa?</h2>
+      </div>
+      <div class="logo-card">
+        <div id="logoStage" class="logo-stage" aria-label="Logo yang harus ditebak"></div>
+        <span class="logo-hint">Pilih jawaban yang benar</span>
+      </div>
+      <div id="answers" class="answers" aria-label="Pilihan jawaban"></div>
+      <div id="feedback" class="feedback" aria-live="polite" hidden></div>
+      <button id="nextBtn" class="primary-btn next-btn" type="button" hidden>Soal berikutnya <span aria-hidden="true">→</span></button>
+    </section>
+
+    <section id="resultScreen" class="screen result-screen" hidden>
+      <div class="result-medal" aria-hidden="true">🏆</div>
+      <p class="eyebrow">PERMAINAN SELESAI</p>
+      <h1 id="resultTitle">Kerja bagus!</h1>
+      <p class="result-subtitle">Ini hasil permainanmu:</p>
+      <div class="score-card">
+        <strong id="finalScore">0<span>/10</span></strong>
+        <span>Jawaban benar</span>
+        <div class="result-track"><div id="resultBar" class="result-fill"></div></div>
+        <p id="resultMessage">Coba lagi untuk mendapatkan skor lebih tinggi.</p>
+      </div>
+      <button id="restartBtn" class="primary-btn" type="button">Main lagi <span aria-hidden="true">↻</span></button>
+      <button id="homeBtn" class="text-btn" type="button">Kembali ke halaman awal</button>
+    </section>
+
+    <footer class="footer"><span>TEBAK LOGO</span><span>Mini game offline</span></footer>
+  </main>
+  <script src="./app.js" defer></script>
+</body>
+</html>
